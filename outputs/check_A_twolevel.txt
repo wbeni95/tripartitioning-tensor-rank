@@ -1,0 +1,2 @@
+CHECK A two-level d=2 x1=21/8 x2=15/4: blocks=7, structure OK, marginals equal; E210=25600/20003 E111=14406/20003; certified log2 V >= 4.133831350 (rounded down); log2(35/2) <= 4.129283017 (rounded up); V > 35/2: True
+CHECK A two-level d=3 x1=39/20 x2=17/8: blocks=55, structure OK, marginals equal; E210=1324891735830000/660187426551253 E111=599850263823759/660187426551253; certified log2 V >= 6.730321087 (rounded down); log2(106) <= 6.727920455 (rounded up); V > 106: True

@@ -1,0 +1,6 @@
+CHECK C d=2 x1=21/8 x2=15/4 omega=9/4: block triples=7, support=90 (= C(3d,d)C(2d,d)), marginals equal; E[n210]=25600/20003, E[n111]=14406/20003
+  certified enclosure: 4.133831350739 <= F(omega) <= 4.133831350739 (width < 2^-94); log2(35/2) <= 4.129283016944; F(omega) > log2(35/2): True
+  bracket: 351/20 < 2^F(omega) < 439/25: True
+CHECK C d=3 x1=39/20 x2=17/8 omega=9/4: block triples=55, support=1680 (= C(3d,d)C(2d,d)), marginals equal; E[n210]=1324891735830000/660187426551253, E[n111]=599850263823759/660187426551253
+  certified enclosure: 6.730321087395 <= F(omega) <= 6.730321087395 (width < 2^-93); log2(106) <= 6.727920454563; F(omega) > log2(106): True
+  bracket: 10617/100 < 2^F(omega) < 5309/50: True

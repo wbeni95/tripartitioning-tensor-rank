@@ -1,0 +1,22 @@
+d=1 m=0: N=3, block triples=6, E[n1]=0 (closed form OK); all structural checks passed
+d=1 m=1: N=3, block triples=3, E[n1]=2/3 (closed form OK); all structural checks passed
+RESULT d=1: AR(P_d) >= N*2^(1/12) with N=3; 3 < N*2^(1/12) < 4; upper limit of the method N^(9/8): 3 < N^(9/8) < 4
+d=2 m=0: N=15, block triples=90, E[n1]=0 (closed form OK); all structural checks passed
+d=2 m=1: N=15, block triples=54, E[n1]=8/15 (closed form OK); all structural checks passed
+d=2 m=2: N=15, block triples=33, E[n1]=16/15 (closed form OK); all structural checks passed
+d=2 m=3: N=15, block triples=21, E[n1]=8/5 (closed form OK); all structural checks passed
+RESULT d=2: AR(P_d) >= N*2^(1/5) with N=15; 17 < N*2^(1/5) < 18; upper limit of the method N^(9/8): 21 < N^(9/8) < 22
+d=3 m=0: N=84, block triples=1680, E[n1]=0 (closed form OK); all structural checks passed
+d=3 m=1: N=84, block triples=1050, E[n1]=1/2 (closed form OK); all structural checks passed
+d=3 m=2: N=84, block triples=660, E[n1]=1 (closed form OK); all structural checks passed
+d=3 m=3: N=84, block triples=417, E[n1]=3/2 (closed form OK); all structural checks passed
+d=3 m=4: N=84, block triples=264, E[n1]=2 (closed form OK); all structural checks passed
+RESULT d=3: AR(P_d) >= N*2^(1/4) with N=84; 99 < N*2^(1/4) < 100; upper limit of the method N^(9/8): 146 < N^(9/8) < 147
+d=4 m=0: N=495, block triples=34650, E[n1]=0 (closed form OK); all structural checks passed
+d=4 m=1: N=495, block triples=22050, E[n1]=16/33 (closed form OK); all structural checks passed
+d=4 m=2: N=495, block triples=14070, E[n1]=32/33 (closed form OK); all structural checks passed
+d=4 m=3: N=495, block triples=9000, E[n1]=16/11 (closed form OK); all structural checks passed
+d=4 m=4: N=495, block triples=5769, E[n1]=64/33 (closed form OK); all structural checks passed
+d=4 m=5: N=495, block triples=3705, E[n1]=80/33 (closed form OK); all structural checks passed
+d=4 m=6: N=495, block triples=2385, E[n1]=32/11 (closed form OK); all structural checks passed
+RESULT d=4: AR(P_d) >= N*2^(4/11) with N=495; 636 < N*2^(4/11) < 637; upper limit of the method N^(9/8): 1075 < N^(9/8) < 1076

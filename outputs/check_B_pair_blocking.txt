@@ -1,0 +1,4 @@
+CHECK B d=1 m=1: blocks=3, Kronecker/wire structure OK, exponential family OK (exact), marginal entropies equal, V = N*2^(1/12) exactly, 3 < V < 4; V > N: True
+CHECK B d=2 m=3: blocks=21, Kronecker/wire structure OK, exponential family OK (exact), marginal entropies equal, V = N*2^(1/5) exactly, 17 < V < 18; V > N: True
+CHECK B d=3 m=4: blocks=264, Kronecker/wire structure OK, exponential family OK (exact), marginal entropies equal, V = N*2^(1/4) exactly, 99 < V < 100; V > N: True
+CHECK B d=4 m=6: blocks=2385, Kronecker/wire structure OK, exponential family OK (exact), marginal entropies equal, V = N*2^(4/11) exactly, 636 < V < 637; V > N: True

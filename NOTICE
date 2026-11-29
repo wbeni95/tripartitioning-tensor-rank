@@ -1,0 +1,7 @@
+Lower bounds on the asymptotic rank of the tripartitioning tensors P_d
+Copyright 2026 Benjamin Weisz
+
+Code (scripts/*.py) is licensed under the Apache License, Version 2.0: see LICENSE.
+
+The paper (paper/), the recorded outputs (outputs/) and the documentation (README.md, RELEASE_NOTE.md,
+MANIFEST_SHA256.txt) are licensed under the Creative Commons Attribution 4.0 International license: see LICENSE-DATA.

@@ -1,0 +1,2 @@
+CHECK B two-level d=2 x1=21/8 x2=15/4: block triples=7 (sizes cross-checked by brute force), exponential family OK, marginals equal; log2 V = 4.133831350739 > log2(35/2) = 4.129283016944: True
+CHECK B two-level d=3 x1=39/20 x2=17/8: block triples=55 (sizes cross-checked by brute force), exponential family OK, marginals equal; log2 V = 6.730321087395 > log2(106) = 6.727920454563: True

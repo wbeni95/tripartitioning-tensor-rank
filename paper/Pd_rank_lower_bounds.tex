@@ -1,0 +1,708 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathrm{R}}
+\newcommand{\BR}{\underline{\mathrm{R}}}
+\newcommand{\AR}{\widetilde{\mathrm{R}}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\mm}[3]{\langle #1, #2, #3 \rangle}
+\newcommand{\mix}{\mathrm{mix}}
+
+\title{Lower bounds on the asymptotic rank of the tripartitioning tensors $P_d$}
+\author{Benjamin Weisz\\ Independent researcher\\ \url{https://github.com/wbeni95}}
+\date{30 November 2026 (version 1.0.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The balanced tripartitioning tensor $P_d$ is the $N \times N \times N$ tensor, $N = \binom{3d}{d}$, whose entry at a
+triple of $d$-subsets of $[3d]$ is $1$ if the three sets partition $[3d]$ and $0$ otherwise. Its asymptotic rank is
+tied to Strassen's asymptotic rank conjecture and to the Set Cover Conjecture. We prove three statements about it, over
+every field $\F$, in terms of the exponent $\omega_\F$ of matrix multiplication. (1) $\AR_\F(P_d) \ge
+\binom{3d}{d}\, 2^{(\omega_\F/2-1)\mu_d}$ with $\mu_d = \lfloor 3d/2 \rfloor \cdot 4d/(3(3d-1))$; in particular,
+$\omega_\F > 2$ implies $\AR_\F(P_d) > \binom{3d}{d}$ for every $d \ge 1$. (2) A two-level laser-method bound that,
+if $\omega_\F \ge 9/4$, gives $\AR_\F(P_2) > 17.5$ and $\AR_\F(P_3) > 106$. (3) Every lower bound on $\AR(P_d)$
+obtained by degenerating powers of $P_d$ into direct sums of matrix multiplication tensors and applying the asymptotic
+sum inequality is at most $\binom{3d}{d}^{\omega/2}$; for $P_3$ and $\omega = 9/4$ this is $84^{9/8} < 147$. The values
+at $\omega = 9/4$ are stated as implications: the claim $\omega = 9/4$ comes from a November 2026 preprint that has not
+been peer reviewed. The proofs use the laser method of Coppersmith and Winograd, Sch\"onhage's asymptotic sum
+inequality and Strassen's support functionals; every numerical constant is checked by exact computations that are
+included.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+For $d \ge 1$, the \emph{balanced tripartitioning tensor} is
+\[
+  P_d \;=\; \sum_{\substack{A, B, C \subseteq [3d],\ |A| = |B| = |C| = d \\ A \cup B \cup C = [3d]}}
+  x_A \otimes y_B \otimes z_C \;\in\; \F^N \otimes \F^N \otimes \F^N, \qquad N = \binom{3d}{d}.
+\]
+Pratt denotes it $T_d$ \cite{Pra23,Pra24}; Bj\"orklund, Kaski, Koana and Nederlof denote it $P_d$ \cite{BKKN26}.
+$P_d$ is concise and tight \cite[Proposition~2.1]{Pra23}, so Strassen's asymptotic rank conjecture \cite{Str94} (in the
+form stated in \cite{Pra23}) would give $\AR(P_d) = \binom{3d}{d}$. Pratt showed that the Set Cover Conjecture implies
+$\AR(P_k) > (8-\varepsilon)^k$ for every $\varepsilon > 0$ and all large $k$, and that an upper bound
+$\AR(P_k) \le (8-\varepsilon)^k$ for large $k$ would refute it \cite{Pra23,Pra24}; see also \cite{BK24}.
+
+For $d = 1$ the following observation goes back to Coppersmith and Winograd: if $\AR(P_1) = 3$ then $\omega = 2$
+(\cite[Section~11]{CW90}; see \cite[comment~2 after Corollary~1.12]{Pra23} and \cite{AL26}). We extend it to every $d$
+and make it quantitative. Throughout, $\omega_\F$ is the exponent of matrix multiplication over $\F$
+(Section~\ref{sec:prelim}); always $\omega_\F \ge 2$.
+
+\begin{theoremA}[$\omega$-free form]
+Let $\F$ be a field. If $\omega_\F > 2$, then $\AR_\F(P_d) > \binom{3d}{d}$ for every $d \ge 1$. Equivalently, if
+$\AR_\F(P_d) = \binom{3d}{d}$ for a single $d \ge 1$, then $\omega_\F = 2$.
+\end{theoremA}
+
+Theorem~A is the last sentence of Theorem~\ref{thm:laser} below. The results are:
+\begin{itemize}
+\item Theorem~\ref{thm:laser}: $\AR(P_d) \ge \binom{3d}{d}\, 2^{(\omega/2 - 1)\mu_d}$, by the laser method applied to a
+  blocking of $[3d]$ into pairs.
+\item Theorem~\ref{thm:twolevel}: a stronger bound for small $d$, by blocking $[3d]$ into triples and applying the
+  laser method a second time inside the blocks that are copies of $P_1$.
+\item Theorem~\ref{thm:cap}: every bound of this kind (degenerate powers of $P_d$ into direct sums of matrix
+  multiplication tensors, then apply the asymptotic sum inequality) is at most $\binom{3d}{d}^{\omega/2}$.
+\end{itemize}
+
+\paragraph{The value $\omega = 9/4$.} An OpenAI preprint of 24 November 2026 \cite{OAI26b} claims that $\omega = 9/4$
+over every field; in particular it states $\AR(\mm{m}{m}{m}) = m^{9/4}$ over every field
+\cite[Corollary~1.2]{OAI26b}. The claim has not been peer reviewed. All values below that depend on it are stated as
+implications. The lower bounds of Theorems~\ref{thm:laser} and~\ref{thm:twolevel} need only the premise
+$\omega_\F \ge 9/4$, because they are nondecreasing in $\omega$. The cap of Theorem~\ref{thm:cap} grows with $\omega$,
+so its column gives the value at $\omega_\F = 9/4$, the value claimed in \cite{OAI26b}:
+
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+$d$ & $N = \binom{3d}{d}$ & Theorem~\ref{thm:laser} & Theorem~\ref{thm:twolevel} & cap of Theorem~\ref{thm:cap} at $\omega = 9/4$ \\ \hline
+$1$ & $3$ & $3 \cdot 2^{1/12} > 3.17$ & (same) & $3^{9/8} < 3.45$ \\
+$2$ & $15$ & $15 \cdot 2^{1/5} > 17.2$ & $> 17.5$ & $21 < 15^{9/8} < 22$ \\
+$3$ & $84$ & $84 \cdot 2^{1/4} > 99.8$ & $> 106$ & $146 < 84^{9/8} < 147$
+\end{tabular}
+\end{center}
+
+\noindent
+If $\omega_\F = 9/4$, as claimed in \cite{OAI26b}, then the known border-rank lower bounds $\BR(P_2) \ge 26$ and
+$\BR(P_3) \ge 150$ over $\mathbb{C}$ \cite{W26} lie above the caps $15^{9/8} < 22$ and $84^{9/8} < 147$. So this
+route, through the value of $\omega$, cannot improve them (Remark~\ref{rem:capBR}). The same holds whenever
+$\omega_{\mathbb{C}} \le 2.26$, but not for every $\omega$ allowed by the known upper bounds.
+
+\paragraph{Organisation.} Section~\ref{sec:prelim} collects definitions and the cited tools.
+Section~\ref{sec:laser} proves the form of the laser method that we use (Lemma~\ref{lem:laser}), with a complete proof,
+because Theorem~\ref{thm:twolevel} applies it to blocks that are not matrix multiplication tensors.
+Sections~\ref{sec:thm1}--\ref{sec:thm3} prove Theorems~\ref{thm:laser}--\ref{thm:cap}. Section~\ref{sec:comp} lists
+the computations, Section~\ref{sec:novelty} the related work, and Section~\ref{sec:status} the status of this work.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\paragraph{Tensors.} A tensor is $T \in U \otimes V \otimes W$ for finite-dimensional $\F$-vector spaces with fixed bases;
+we write it as a trilinear form $\sum T_{ijk}\, x_i y_j z_k$. For $T \in U \otimes V \otimes W$ and
+$T' \in U' \otimes V' \otimes W'$, the Kronecker product $T \otimes T' \in (U \otimes U') \otimes (V \otimes V')
+\otimes (W \otimes W')$ and the direct sum $T \oplus T' \in (U \oplus U') \otimes (V \oplus V') \otimes (W \oplus W')$
+are defined as usual; $T^{\otimes k}$ is the $k$-th Kronecker power, and $\langle r \rangle = \sum_{i=1}^r e_i \otimes
+e_i \otimes e_i$ is the unit tensor, so $\langle r \rangle \otimes T \cong T^{\oplus r}$.
+
+\paragraph{Restriction.} $S \le T$ ($S$ is a \emph{restriction} of $T$) if $S = (\alpha \otimes \beta \otimes \gamma)
+T$ for linear maps $\alpha, \beta, \gamma$. Setting a set of variables to zero (projecting onto a subset of the basis
+vectors in each factor) and relabelling variables are restrictions. $\le$ is transitive; $S \le T$ implies
+$S \otimes S' \le T \otimes S'$ and $S \oplus S' \le T \oplus S'$. Isomorphism $\cong$ means equality after
+relabelling the variables in each factor; reordering the factors of a Kronecker product is an isomorphism.
+
+\paragraph{Rank and asymptotic rank.} The rank $\R(T)$ is the least $r$ with $T \le \langle r \rangle$, i.e.\ the
+least number of rank-one terms. It is monotone ($S \le T \Rightarrow \R(S) \le \R(T)$) and submultiplicative. The
+\emph{asymptotic rank} is $\AR(T) = \lim_{k\to\infty} \R(T^{\otimes k})^{1/k}$; the limit exists and equals the
+infimum by submultiplicativity (Fekete's lemma). Hence $\log_2 \AR(T) = \lim_k \frac1k \log_2 \R(T^{\otimes k})$, and
+the limit may be taken along any infinite set of $k$. Border rank $\BR$ over an arbitrary field is defined by
+degeneration (see \cite[Chapter~15]{BCS97}); $\BR(T) \le \R(T)$, and $\AR(T) \le \BR(T)$.
+
+\paragraph{Degeneration.} $S \trianglelefteq T$ ($S$ is a \emph{degeneration} of $T$) if there are matrices
+$\alpha(\varepsilon), \beta(\varepsilon), \gamma(\varepsilon)$ with entries in $\F[\varepsilon]$ and an integer
+$e \ge 0$ with $(\alpha(\varepsilon) \otimes \beta(\varepsilon) \otimes \gamma(\varepsilon)) T = \varepsilon^e S +
+\varepsilon^{e+1} S'(\varepsilon)$ for some tensor $S'(\varepsilon)$ over $\F[\varepsilon]$. A restriction is a
+degeneration with $e = 0$.
+
+\paragraph{Matrix multiplication.} $\mm{a}{b}{c} = \sum_{i \le a,\, j \le b,\, l \le c} x_{ij}\, y_{jl}\, z_{li}$;
+its \emph{volume} is $abc$. $\mm{a}{b}{c} \otimes \mm{a'}{b'}{c'} \cong \mm{aa'}{bb'}{cc'}$. The tensor
+$\mm{1}{b}{1} = \sum_{j \le b} x_j y_j z$ is a ``wire'' of dimension $b$ between the $x$- and $y$-factors; likewise
+$\mm{1}{1}{c}$ (between $y$ and $z$) and $\mm{a}{1}{1}$ (between $z$ and $x$). The exponent of matrix
+multiplication over $\F$ is $\omega_\F = \inf\{\tau : \R_\F(\mm{n}{n}{n}) = O(n^\tau)\}$; then
+$\AR_\F(\mm{n}{n}{n}) = n^{\omega_\F}$ and $2 \le \omega_\F \le 3$.
+
+\paragraph{The asymptotic sum inequality} (Sch\"onhage \cite[Theorem~7.1]{Sch81}; see also \cite[Chapter~15]{BCS97}).
+If $\BR\bigl(\bigoplus_{i=1}^{p} \mm{a_i}{b_i}{c_i}\bigr) \le r$, then $\sum_{i=1}^{p} (a_i b_i c_i)^{\omega_\F/3} \le
+r$. Since $\BR \le \R$, the same holds with $\R$.
+
+\paragraph{Types.} For a finite set $\mathcal{A}$ and a distribution $R$ on $\mathcal{A}$ with $kR(a) \in \mathbb{Z}$
+for all $a$, the \emph{type class} of $R$ is the set of sequences in $\mathcal{A}^k$ in which each $a$ occurs exactly
+$kR(a)$ times. Its size $M_k(R) = k!/\prod_a (kR(a))!$ satisfies
+$(k+1)^{-|\mathcal{A}|}\, 2^{kH(R)} \le M_k(R) \le 2^{kH(R)}$, and there are at most $(k+1)^{|\mathcal{A}|}$ types
+\cite[Section~11.1]{CT06}. Here $H$ is the Shannon entropy in bits.
+
+\paragraph{Sets without three-term progressions} (Behrend \cite{Beh46}). There is an absolute constant $c_0 > 0$ such
+that for every $n \ge 2$ some $B \subseteq \{0, 1, \dots, n-1\}$ with $|B| \ge n\, e^{-c_0\sqrt{\ln n}}$ contains no
+three distinct elements $a, b, c$ with $a + b = 2c$.
+
+\section{The laser method with arbitrary blocks}\label{sec:laser}
+
+\begin{definition}\label{def:blocking}
+A \emph{blocking} of $T \in U \otimes V \otimes W$ consists of partitions of the three bases into blocks,
+$U = \bigoplus_{I \in \mathcal{I}} U_I$, $V = \bigoplus_{J \in \mathcal{J}} V_J$, $W = \bigoplus_{K \in \mathcal{K}}
+W_K$. Write $T_{IJK}$ for the restriction of $T$ to $U_I \otimes V_J \otimes W_K$ (all other variables set to zero),
+and $S = \{(I,J,K) : T_{IJK} \ne 0\}$, so $T = \sum_{s \in S} T_s$. The blocking is \emph{tight} if there are
+injective maps $\alpha \colon \mathcal{I} \to \mathbb{Z}$, $\beta \colon \mathcal{J} \to \mathbb{Z}$,
+$\gamma \colon \mathcal{K} \to \mathbb{Z}$ with $\alpha(I) + \beta(J) + \gamma(K) = 0$ for every $(I,J,K) \in S$.
+For a distribution $P$ on $S$, its marginals $P_1, P_2, P_3$ are the induced distributions on $\mathcal{I}$,
+$\mathcal{J}$, $\mathcal{K}$.
+\end{definition}
+
+In a tight blocking, any two of $I, J, K$ determine the third for $(I,J,K) \in S$ (for example, $\gamma(K) =
+-\alpha(I) - \beta(J)$ and $\gamma$ is injective).
+
+\begin{lemma}[laser method, zero-penalty form]\label{lem:laser}
+Let $T = \sum_{s \in S} T_s$ be a tight blocking and $P$ a distribution on $S$ with rational values and marginals
+$P_1, P_2, P_3$. Assume that $P$ has the largest entropy among all distributions on $S$ with marginals $P_1, P_2,
+P_3$. Let $h = \min_i H(P_i)$. Then for every $k \ge 1$ with $kP(s) \in \mathbb{Z}$ for all $s \in S$, the tensor
+$T^{\otimes k}$ restricts, by setting variables to zero, to a direct sum of $L_k$ copies of
+\[
+  T_P \;=\; \bigotimes_{s \in S} T_s^{\otimes kP(s)},
+  \qquad \text{with} \qquad \log_2 L_k \;\ge\; kh - o(k),
+\]
+where the $o(k)$ term depends only on $k$, $|S|$, $|\mathcal{I}| + |\mathcal{J}| + |\mathcal{K}|$ and the range of
+the labels $\alpha, \beta, \gamma$ (and on the absolute constant $c_0$ of Behrend's theorem).
+\end{lemma}
+
+This is the method of Coppersmith and Winograd \cite{CW90}; see also \cite[Chapter~15]{BCS97}. We give a complete proof
+because we apply it to blocks $T_s$ that are not matrix multiplication tensors.
+
+\begin{proof}
+\emph{Notation.} The basis of $U^{\otimes k}$ is partitioned into the blocks $U_{\mathbf{I}} = U_{I_1} \otimes
+\dots \otimes U_{I_k}$, $\mathbf{I} = (I_1, \dots, I_k) \in \mathcal{I}^k$, and likewise for $V$ and $W$. Then
+$T^{\otimes k} = \sum_{\sigma \in S^k} T_\sigma$ with $T_\sigma = T_{\sigma_1} \otimes \dots \otimes T_{\sigma_k}$,
+and $T_\sigma$ lives on the blocks $(\mathbf{I}(\sigma), \mathbf{J}(\sigma), \mathbf{K}(\sigma))$, where
+$\mathbf{I}(\sigma)_t$ is the first component of $\sigma_t$, and so on. Since each $\sigma_t$ is determined by any two
+of its components, $\sigma$ is determined by any two of $\mathbf{I}(\sigma), \mathbf{J}(\sigma), \mathbf{K}(\sigma)$.
+If $\sigma$ has type $P$, then $T_\sigma \cong T_P$ (reorder the Kronecker factors). Let $m = \max(|\mathcal{I}|,
+|\mathcal{J}|, |\mathcal{K}|)$.
+
+\emph{Step 1 (types).} Set to zero every block $U_{\mathbf{I}}$ with $\mathbf{I}$ not of type $P_1$, every
+$V_{\mathbf{J}}$ with $\mathbf{J}$ not of type $P_2$, and every $W_{\mathbf{K}}$ with $\mathbf{K}$ not of type $P_3$.
+What remains is $\sum_{\sigma \in S_1} T_\sigma$, where $S_1$ is the set of $\sigma \in S^k$ whose three block
+sequences have types $P_1, P_2, P_3$. The joint type $\tau$ of any $\sigma \in S_1$ is a distribution on $S$ with
+marginals $P_1, P_2, P_3$, so $H(\tau) \le H(P)$ by hypothesis. Fix $\mathbf{I}$ of type $P_1$. For each joint type
+$\tau$, the number of $\sigma$ of type $\tau$ with $\mathbf{I}(\sigma) = \mathbf{I}$ is $M_k(\tau)/M_k(P_1)$, because
+coordinate permutations act transitively on the type class of $P_1$ and preserve joint types. Summing over the at most
+$(k+1)^{|S|}$ joint types,
+\[
+  \#\{\sigma \in S_1 : \mathbf{I}(\sigma) = \mathbf{I}\} \;\le\; (k+1)^{|S|}\, 2^{kH(P)}\,(k+1)^{m}\, 2^{-kH(P_1)}
+  \;\le\; \Lambda := (k+1)^{|S| + m}\, 2^{k(H(P) - h)} .
+\]
+The same bound holds for the number of $\sigma \in S_1$ through a fixed $\mathbf{J}$ or a fixed $\mathbf{K}$. Note
+$\Lambda \ge 1$, since $H(P) \ge H(P_i)$ for each marginal.
+
+Let $S_P \subseteq S_1$ be the set of $\sigma$ of type exactly $P$. Then $|S_P| = M_k(P) \ge (k+1)^{-|S|}
+2^{kH(P)}$.
+
+\emph{Step 2 (hashing).} Let $D = 1 + \max$ of $|\alpha(I) - \alpha(I')|$, $|\beta(J) - \beta(J')|$,
+$|\gamma(K) - \gamma(K')|$ over all pairs, and let $M$ be a prime with $\max(6\Lambda, 2D+1) \le M \le 2\max(6\Lambda,
+2D+1)$ (Bertrand's postulate). $M$ is odd, so $2$ is invertible modulo $M$. Let $B \subseteq \{0, \dots,
+(M-1)/2\}$ contain no three distinct elements with $a + b = 2c$, of the size given by Behrend's theorem with
+$n = (M+1)/2$. If $a, b, c \in B$ and $a + b \equiv 2c \pmod M$, then $a + b = 2c$ in $\mathbb{Z}$ (both sides lie in
+$[0, M-1]$), hence $a = b = c$: they cannot be three distinct elements, and if two of them are equal then
+$a + b = 2c$ forces the third to be equal as well.
+
+Choose $w_0, u, w_1, \dots, w_k \in \mathbb{Z}_M$ independently and uniformly, and put
+\[
+  h_X(\mathbf{I}) = w_0 + \sum_t w_t \alpha(I_t), \quad
+  h_Y(\mathbf{J}) = w_0 + u + \sum_t w_t \beta(J_t), \quad
+  h_Z(\mathbf{K}) = 2^{-1}\Bigl(2w_0 + u - \sum_t w_t \gamma(K_t)\Bigr).
+\]
+For every $\sigma \in S^k$, $\alpha + \beta + \gamma = 0$ in each coordinate gives
+$h_X(\mathbf{I}(\sigma)) + h_Y(\mathbf{J}(\sigma)) = 2 h_Z(\mathbf{K}(\sigma))$. Set to zero every block whose hash
+is not in $B$. A $\sigma \in S_1$ \emph{survives} if none of its three blocks is zeroed; then its three hashes lie in
+$B$ and satisfy $h_X + h_Y = 2h_Z$, so they are equal. Conversely, if $h_X(\mathbf{I}(\sigma)) =
+h_Y(\mathbf{J}(\sigma)) = b \in B$, then $2h_Z = 2b$, so $h_Z = b$ and $\sigma$ survives. Write $E_\sigma$ for this
+event.
+
+\emph{Probabilities.} Condition on $w = (w_1, \dots, w_k)$. The map $(w_0, u) \mapsto (h_X(\mathbf{I}),
+h_Y(\mathbf{J}))$ is a bijection of $\mathbb{Z}_M^2$, so for every $\sigma$, $\Pr[E_\sigma] = |B|/M^2$. Let $\sigma'
+\in S_1$, $\sigma' \ne \sigma$, share a block with $\sigma$.
+\begin{itemize}
+\item If $\mathbf{I}(\sigma') = \mathbf{I}(\sigma)$, then $\mathbf{J}' = \mathbf{J}(\sigma') \ne \mathbf{J} =
+  \mathbf{J}(\sigma)$, and $E_\sigma \cap E_{\sigma'}$ implies $E_\sigma$ and $h_Y(\mathbf{J}') - h_Y(\mathbf{J}) = 0$.
+  The difference $\sum_t w_t (\beta(J'_t) - \beta(J_t))$ depends only on $w$, and some coefficient is a nonzero
+  integer of absolute value less than $D < M$, hence nonzero modulo $M$; so the difference is uniform on
+  $\mathbb{Z}_M$. Given $w$, $E_\sigma$ has probability $|B|/M^2$ whatever $w$ is. Hence
+  $\Pr[E_\sigma \cap E_{\sigma'}] \le |B|/M^3$.
+\item If $\mathbf{J}(\sigma') = \mathbf{J}(\sigma)$ or $\mathbf{K}(\sigma') = \mathbf{K}(\sigma)$, then
+  $\mathbf{I}(\sigma') \ne \mathbf{I}(\sigma)$, and $E_\sigma \cap E_{\sigma'}$ implies $E_\sigma$ and
+  $h_X(\mathbf{I}(\sigma')) = h_X(\mathbf{I}(\sigma))$ (all hashes of the two surviving triples equal the common
+  value). The same argument with $\alpha$ gives $\Pr[E_\sigma \cap E_{\sigma'}] \le |B|/M^3$.
+\end{itemize}
+By Step 1 there are at most $3\Lambda$ such $\sigma'$. Call $\sigma \in S_P$ \emph{good} if $E_\sigma$ holds and no
+$\sigma' \in S_1 \setminus \{\sigma\}$ sharing a block with $\sigma$ survives. Then
+\[
+  \Pr[\sigma \text{ good}] \;\ge\; \frac{|B|}{M^2} - 3\Lambda \frac{|B|}{M^3} \;\ge\; \frac{|B|}{2M^2},
+\]
+since $M \ge 6\Lambda$. Fix values of $w_0, u, w$ for which the number $|G|$ of good $\sigma$ is at least its
+expectation, $|G| \ge |S_P|\, |B| / (2M^2)$.
+
+\emph{Step 3 (isolation).} Keep exactly the blocks $\mathbf{I}(\sigma), \mathbf{J}(\sigma), \mathbf{K}(\sigma)$ for
+$\sigma \in G$ and set all other blocks to zero. Let $\sigma'' \in S^k$ have all three blocks kept. Each kept block has
+the type of the corresponding marginal, so $\sigma'' \in S_1$, and its hashes lie in $B$, so $\sigma''$ survives. Its
+$x$-block is the $x$-block of some good $\sigma$; by goodness, $\sigma'' = \sigma$. Distinct good $\sigma$ share no
+block. Hence the remaining tensor is $\bigoplus_{\sigma \in G} T_\sigma$, a direct sum of $|G|$ copies of $T_P$.
+
+\emph{Count.} We have $M \le 2\max(6\Lambda, 2D+1) \le 12(2D+1)\Lambda$ and $|B| \ge \frac{M+1}{2} e^{-c_0
+\sqrt{\ln M}} \ge \frac{M}{2} e^{-c_0 \sqrt{\ln M}}$. Therefore
+\[
+  L_k := |G| \;\ge\; \frac{|S_P|\, e^{-c_0\sqrt{\ln M}}}{4M}
+  \;\ge\; \frac{(k+1)^{-2|S| - m}\, 2^{kh}\, e^{-c_0\sqrt{\ln M}}}{48(2D+1)} .
+\]
+Since
+\[
+  \ln M \;\le\; \ln(12(2D+1)) + (|S| + m)\ln(k+1) + k (H(P) - h)\ln 2 \;=\; O(k),
+\]
+the loss is $2^{-O(\sqrt{k}) - O(\log k)}$, and $\log_2 L_k \ge kh - o(k)$.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:laser} uses only zeroing of variables, so it holds over every field and the copies are restrictions,
+not just degenerations. The maximal-entropy hypothesis is what makes the ``penalty term'' of the general laser method
+vanish.
+\end{remark}
+
+The following consequence of Gibbs' inequality gives the maximal-entropy hypothesis in all our applications.
+
+\begin{lemma}\label{lem:gibbs}
+Let $P$ be a distribution on $S$ with $P(s) > 0$ for all $s$, and suppose $\log_2 P(I,J,K) = f_1(I) + f_2(J) +
+f_3(K)$ for some functions $f_1, f_2, f_3$. Then $P$ has the largest entropy among all distributions on $S$ with the
+same marginals.
+\end{lemma}
+
+\begin{proof}
+Let $P'$ be a distribution on $S$ with the same marginals. By Gibbs' inequality, $H(P') \le -\sum_s P'(s) \log_2
+P(s) = -\sum_I P'_1(I) f_1(I) - \sum_J P'_2(J) f_2(J) - \sum_K P'_3(K) f_3(K)$. The right-hand side depends only on
+the marginals, so it equals the same expression for $P$, which is $H(P)$.
+\end{proof}
+
+\section{Theorem 1: a pair blocking}\label{sec:thm1}
+
+The statement and the proof are those of the proposition in \cite{W26col}, with the laser step now given by
+Lemmas~\ref{lem:laser} and~\ref{lem:gibbs}.
+
+\begin{theorem}\label{thm:laser}
+Let $\F$ be a field and $\omega$ the exponent of matrix multiplication over $\F$. For every $d \ge 1$,
+\[
+  \AR(P_d) \;\ge\; \binom{3d}{d}\, 2^{(\omega/2 - 1)\mu_d}, \qquad
+  \mu_d = \Bigl\lfloor \frac{3d}{2} \Bigr\rfloor \cdot \frac{4d}{3(3d-1)} .
+\]
+In particular, if $\omega > 2$ then $\AR(P_d) > \binom{3d}{d}$ for every $d \ge 1$.
+\end{theorem}
+
+\begin{proof}
+We apply the laser method of Coppersmith and Winograd \cite{CW90} (Lemma~\ref{lem:laser}) to a tight blocking of
+$P_d$. Split $[3d]$ into $m = \lfloor 3d/2 \rfloor$ disjoint pairs and, if $3d$ is odd, one singleton; call these the
+groups. Put the variable $x_A$ in the block $I(A) = (|A \cap g|)_g$, and likewise for $y_B$ and $z_C$. If $(A, B, C)$
+is a partition, then $I(A)_g + I(B)_g + I(C)_g = |g|$ for every group $g$. Numbering the groups $1, 2, \dots$, the
+labels $\alpha(I) = \sum_g I_g 3^g$ for the $x$- and $y$-blocks and $\gamma(K) = \sum_g (K_g - |g|) 3^g$ for the
+$z$-blocks are injective and satisfy $\alpha(I) + \alpha(J) + \gamma(K) = 0$ on every block triple $(I, J, K)$ with
+$I_g + J_g + K_g = |g|$ for all $g$, in particular on every block triple that contains a support triple of $P_d$; so
+the blocking is tight.
+
+Fix a block triple $s = (I, J, K)$. A pair $g$ with $(I_g, J_g, K_g) = (1,1,0)$ can be split between $A$ and $B$ in two
+ways, and the element that $A$ receives determines the one that $B$ receives; pairs with $(2,0,0)$ and its
+permutations, and the singleton, leave no choice. So the subtensor of $s$ is, after relabelling its variables, the
+matrix multiplication tensor $\mm{2^{r}}{2^{p}}{2^{q}}$, where $p$, $q$, $r$ count the pairs split between $x$ and
+$y$, $y$ and $z$, $z$ and $x$. Its volume is $2^{\mix(s)}$, where $\mix(s) = p + q + r$ is the number of split
+pairs.
+
+Let $P(s)$ be the fraction of the $N\binom{2d}{d}$ support triples of $P_d$ that lie in $s$, so that
+$P(s) = 2^{\mix(s)}/(N\binom{2d}{d})$, where $N = \binom{3d}{d}$. Each marginal of $P$ is $Q(I) = 2^{n_1(I)}/N$, where
+$n_1(I)$ is the number of pairs that a set $A$ in block $I$ meets in exactly one element, and $\mix(s) = (n_1(I) +
+n_1(J) + n_1(K))/2$. So $\log P(s)$ is a constant plus a function of $I$, a function of $J$ and a function of $K$. By
+Gibbs' inequality (Lemma~\ref{lem:gibbs}), $P$ then has the largest entropy among all distributions on the block
+triples of the support with the same three marginals, and the laser method applies without a penalty term: by
+Lemma~\ref{lem:laser}, for every $k$ with $kP$ integral, $P_d^{\otimes k}$ restricts, by setting variables to zero, to
+a direct sum of $2^{kH(Q) - o(k)}$ copies of a matrix multiplication tensor of volume $2^{k\,\mathbb{E}_P[\mix]}$
+\cite{CW90}; see also \cite[Chapter~15]{BCS97}. Setting variables to zero does not increase border rank, so
+Sch\"onhage's asymptotic sum inequality \cite[Theorem~7.1]{Sch81} gives
+$2^{kH(Q) - o(k)}\, 2^{k(\omega/3)\mathbb{E}_P[\mix]} \le \BR(P_d^{\otimes k}) \le \R(P_d^{\otimes k})$. Taking
+$k$-th roots,
+\[
+  \log_2 \AR(P_d) \;\ge\; H(Q) + \tfrac{\omega}{3}\,\mathbb{E}_P[\mix]
+  \;=\; \log_2 N - \mathbb{E}_Q[n_1] + \tfrac{\omega}{2}\,\mathbb{E}_Q[n_1],
+\]
+using $H(Q) = \log_2 N - \mathbb{E}_Q[n_1]$ and $\mathbb{E}_P[\mix] = \frac{3}{2}\mathbb{E}_Q[n_1]$. Finally, for a
+uniformly random $d$-subset $A$ of $[3d]$ and a fixed pair $g$, $\Pr[|A \cap g| = 1] = 2\binom{3d-2}{d-1} /
+\binom{3d}{d} = 4d/(3(3d-1))$, so $\mathbb{E}_Q[n_1] = \mu_d$.
+\end{proof}
+
+For $\omega = 9/4$ the factor is $2^{\mu_d/8}$: $\AR(P_1) \ge 3 \cdot 2^{1/12} > 3.17$, $\AR(P_2) \ge 15 \cdot 2^{1/5}
+> 17.2$ and $\AR(P_3) \ge 84 \cdot 2^{1/4} > 99.8$. Since $\binom{3d}{d}^{1/d} \to 27/4$ and $\mu_d/d \to 2/3$,
+$\liminf_d \AR(P_d)^{1/d} \ge \frac{27}{4}\, 2^{1/12} > 7.15$, which is still below the $8$ of Pratt's criterion
+\cite{Pra23}. (These values hold under the premise $\omega_\F \ge 9/4$; Section~\ref{sec:comp} lists the exact
+checks.)
+
+\section{Theorem 2: a two-level bound}\label{sec:thm2}
+
+Group $[3d]$ into the $d$ triples $g_j = \{3j-2, 3j-1, 3j\}$, $j = 1, \dots, d$. For a block triple, a group has a
+\emph{local type} $(a, b, c) = (|A \cap g_j|, |B \cap g_j|, |C \cap g_j|)$ with $a + b + c = 3$. For a block triple
+$s$ let $n_{210}(s)$ be the number of groups whose local type is a permutation of $(2,1,0)$, and $n_{111}(s)$ the number
+of groups of local type $(1,1,1)$.
+
+\begin{theorem}\label{thm:twolevel}
+Let $\F$ be a field, $\omega = \omega_\F$, $d \ge 1$, and let $x_1, x_2$ be positive rationals; put $x_0 = x_3 = 1$.
+Let $S$ be the set of block triples $s = ((a_j, b_j, c_j))_{j=1}^d$ with $a_j + b_j + c_j = 3$ and $\sum_j a_j =
+\sum_j b_j = d$, and let $P(s) = Z^{-1} \prod_j x_{a_j} x_{b_j} x_{c_j}$, normalised by $Z$. Let $Q$ be the
+distribution of $I = (a_j)_j$ under $P$. Then
+\[
+  \log_2 \AR_\F(P_d) \;\ge\; H(Q) \;+\; \frac{\omega}{3}\,\log_2 3\cdot \mathbb{E}_P[n_{210}]
+  \;+\; \Bigl(\log_2 3 + \frac{\omega - 2}{3}\Bigr)\,\mathbb{E}_P[n_{111}] .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:94}
+If $\omega_\F \ge 9/4$, then $\AR_\F(P_2) > 17.5$ and $\AR_\F(P_3) > 106$. More precisely, the right-hand side of
+Theorem~\ref{thm:twolevel} at $\omega = 9/4$ exceeds $\log_2 17.55$ for $d = 2$, $(x_1, x_2) = (21/8, 15/4)$, and
+exceeds $\log_2 106.17$ for $d = 3$, $(x_1, x_2) = (39/20, 17/8)$.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{cor:94}]
+The right-hand side of Theorem~\ref{thm:twolevel} is nondecreasing in $\omega$, because $\mathbb{E}_P[n_{210}]$ and
+$\mathbb{E}_P[n_{111}]$ are nonnegative. At $\omega = 9/4$ and the stated weights it is a finite expression in
+rational numbers and logarithms of rationals. Three independent programs evaluate it with certified error control:
+check~A by rational enclosures of the series $\ln y = 2\operatorname{artanh}((y-1)/(y+1))$, check~C by integer
+bit-by-bit squaring with directed rounding, and check~B (a further cross-check) in 80-digit decimal arithmetic with an
+explicit error margin. All three give $4.13383135\ldots$ for $d = 2$ and $6.73032108\ldots$ for $d = 3$, against
+$\log_2 17.5 < 4.1293$ and $\log_2 106 < 6.7280$. Check~C also certifies $17.55 < 2^{F} < 17.56$ and
+$106.17 < 2^{F} < 106.18$ for the two values $F$ of the right-hand side. See Section~\ref{sec:comp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twolevel}]
+\emph{(a) The outer blocking.} Put $x_A$ in the block $I(A) = (|A \cap g_j|)_{j=1}^d \in \{0,1,2,3\}^d$, and
+likewise for $y_B$, $z_C$. A support triple $(A,B,C)$ of $P_d$ lies in the block triple $(I(A), I(B), I(C))$, and
+$I(A)_j + I(B)_j + I(C)_j = 3$ for each $j$. Conversely, every triple $(I, J, K)$ of vectors with $I_j + J_j + K_j =
+3$ and $\sum_j I_j = \sum_j J_j = \sum_j K_j = d$ contains a support triple (split each $g_j$ into parts of sizes
+$I_j, J_j, K_j$). So the set of block triples with nonzero subtensor is exactly the set $S$ of the theorem (written
+groupwise). The labels $\alpha(I) = \sum_j I_j 4^j$, $\beta = \alpha$, $\gamma(K) = \sum_j (K_j - 3) 4^j$ are
+injective (base-$4$ digits) and $\alpha(I) + \beta(J) + \gamma(K) = \sum_j (I_j + J_j + K_j - 3) 4^j = 0$ on $S$. So
+the blocking is tight.
+
+\emph{(b) The block subtensors.} Fix $s = (I,J,K) \in S$. The map $A \mapsto (A \cap g_j)_j$ is a bijection from the
+$d$-sets $A$ with $I(A) = I$ onto $\prod_j \binom{g_j}{I_j}$ (here $\binom{g}{a}$ is the set of $a$-subsets of $g$),
+and similarly for $B$ and $C$; and $(A,B,C)$ is a support triple if and only if $(A \cap g_j, B \cap g_j, C \cap g_j)$
+is an ordered partition of $g_j$ for every $j$. Hence
+\[
+  (P_d)_s \;\cong\; \bigotimes_{j=1}^{d} L_{(I_j, J_j, K_j)}, \qquad
+  L_{(a,b,c)} = \sum_{\substack{(A', B', C') \text{ ordered partition of } \{1,2,3\} \\ |A'| = a,\ |B'| = b,\ |C'| = c}}
+  x_{A'} \otimes y_{B'} \otimes z_{C'} .
+\]
+The local pieces are: for $(3,0,0)$ and its permutations, $L \cong \mm{1}{1}{1}$; for $(2,1,0)$ and its permutations,
+two factors have $3$ variables each, the third has one, and the support pairs each set with its complement, a perfect
+matching, so $L$ is a wire of dimension $3$, isomorphic to $\mm{1}{3}{1}$, $\mm{1}{1}{3}$ or $\mm{3}{1}{1}$ according
+to the two nonzero factors; for $(1,1,1)$, $L = P_1$. Since Kronecker products of matrix multiplication tensors are
+matrix multiplication tensors,
+\[
+  (P_d)_s \;\cong\; \mm{a_s}{b_s}{c_s} \otimes P_1^{\otimes n_{111}(s)}, \qquad a_s b_s c_s = 3^{n_{210}(s)} .
+\]
+
+\emph{(c) The distribution.} $P(s) > 0$ on $S$ and $\log_2 P(s) = \phi(I) + \phi(J) + \phi(K) - \log_2 Z$ with
+$\phi(I) = \sum_j \log_2 x_{I_j}$. By Lemma~\ref{lem:gibbs}, $P$ has the largest entropy among the distributions on $S$
+with its marginals. Both $S$ and $P$ are invariant under permuting the three components of the block triples, so the
+three marginals are the same distribution $Q$; thus $\min_i H(P_i) = H(Q)$. $P$ is rational.
+
+\emph{(d) First level.} Let $k_0$ be a positive integer with $k_0 P(s) \in \mathbb{Z}$ for all $s$, and let $k$ be a
+positive multiple of $3k_0$. By Lemma~\ref{lem:laser}, $P_d^{\otimes k}$ restricts to a direct sum of $L_k$ copies of
+\[
+  T_P \;=\; \bigotimes_{s \in S} (P_d)_s^{\otimes kP(s)} \;\cong\; \mm{a}{b}{c} \otimes P_1^{\otimes j},
+  \qquad abc = 3^{k\,\mathbb{E}_P[n_{210}]},\quad j = k\,\mathbb{E}_P[n_{111}],
+\]
+with $\log_2 L_k \ge kH(Q) - o(k)$. Here $k\,\mathbb{E}_P[n_{210}]$ and $j$ are integers, and $3 \mid j$, because
+$kP(s) \in 3\mathbb{Z}$ for every $s$.
+
+\emph{(e) Second level: $P_1^{\otimes j}$.} Block $\{1,2,3\}$ into the pair $\{1,2\}$ and the singleton $\{3\}$ (the
+case $d = 1$ of Theorem~\ref{thm:laser}). The block of a singleton $\{e\}$ records whether $e = 3$. There are three
+block triples, according to which of $A, B, C$ equals $\{3\}$; the other two sets split the pair, so the three
+subtensors are the wires $\mm{1}{1}{2}$ (between $y$ and $z$), $\mm{2}{1}{1}$ (between $z$ and $x$) and
+$\mm{1}{2}{1}$ (between $x$ and $y$), for $A = \{3\}$, $B = \{3\}$ and $C = \{3\}$ respectively. Labels $\alpha(I) = I_1 + 3I_2$ for $x$ and $y$ and $\gamma(K) = (K_1 - 2) + 3(K_2 - 1)$ for $z$ make
+the blocking tight. Each block triple holds $2$ of the $6$ support triples; let $P^{(1)}$ be uniform on the three
+block triples. Its marginal puts mass $2/3$ on ``$e \in \{1,2\}$'' and $1/3$ on ``$e = 3$'', so its entropy is
+$h_1 = \log_2 3 - \frac{2}{3}$. A distribution on the three block triples is determined by its three marginals (the
+mass of the block triple with $A = \{3\}$ is the mass of ``$e = 3$'' in the $x$-marginal, and likewise for $B$ with
+the $y$-marginal and $C$ with the $z$-marginal), so $P^{(1)}$ is the only distribution with its marginals and the
+maximal-entropy hypothesis holds trivially. Since $3 \mid j$, Lemma~\ref{lem:laser}
+shows that $P_1^{\otimes j}$ restricts to a direct sum of $C_j$ copies of
+\[
+  \mm{2}{1}{1}^{\otimes j/3} \otimes \mm{1}{2}{1}^{\otimes j/3} \otimes \mm{1}{1}{2}^{\otimes j/3}
+  \;\cong\; \mm{2^{j/3}}{2^{j/3}}{2^{j/3}}, \qquad \log_2 C_j \ge j h_1 - o(j).
+\]
+(If $j = 0$, take $C_0 = 1$.)
+
+\emph{(f) Composition.} Restriction is compatible with $\otimes$ and $\oplus$, and $\otimes$ distributes over
+$\oplus$. Hence each copy of $T_P$ restricts to
+\[
+  \mm{a}{b}{c} \otimes \bigoplus_{C_j} \mm{2^{j/3}}{2^{j/3}}{2^{j/3}}
+  \;\cong\; \bigoplus_{C_j} \mm{a\,2^{j/3}}{b\,2^{j/3}}{c\,2^{j/3}},
+\]
+and $P_d^{\otimes k}$ restricts to a direct sum of $L_k C_j$ matrix multiplication tensors, each of volume
+$V_k = 3^{k\,\mathbb{E}_P[n_{210}]}\, 2^{k\,\mathbb{E}_P[n_{111}]}$.
+
+\emph{(g) Asymptotic sum inequality.} By the asymptotic sum inequality and monotonicity of rank,
+$L_k C_j V_k^{\omega/3} \le \R(P_d^{\otimes k})$. Taking $\log_2$, dividing by $k$ and letting $k \to \infty$ through
+multiples of $3k_0$ (with $j/k = \mathbb{E}_P[n_{111}]$ fixed, so $o(j) = o(k)$):
+\[
+  \log_2 \AR(P_d) \;\ge\; H(Q) + \mathbb{E}_P[n_{111}]\Bigl(\log_2 3 - \frac{2}{3}\Bigr)
+  + \frac{\omega}{3}\Bigl(\mathbb{E}_P[n_{210}] \log_2 3 + \mathbb{E}_P[n_{111}]\Bigr),
+\]
+which is the stated bound.
+\end{proof}
+
+\begin{remark}\label{rem:one-level}
+For $d = 1$ the bound of Theorem~\ref{thm:twolevel} is $\log_2 3 + (\omega - 2)/3$, the same as Theorem~\ref{thm:laser}
+(the only block triple is $(1,1,1)$). For $d = 2, 3$ the triple grouping beats the pair grouping of
+Theorem~\ref{thm:laser} (at $\omega = 9/4$: more than $17.55$ against less than $17.3$ for $d = 2$, and more than
+$106.17$ against less than $99.9$ for $d = 3$).
+At $\omega = 2$ the bound of Theorem~\ref{thm:twolevel} never exceeds $\log_2 \binom{3d}{d}$: it comes from a
+restriction of $P_d^{\otimes k}$ to a direct sum of matrix multiplication tensors, and Theorem~\ref{thm:cap} below caps
+every such bound at $\binom{3d}{d}^{\omega/2}$.
+\end{remark}
+
+\section{Theorem 3: the limit of this route}\label{sec:thm3}
+
+The statement and its proof are those of the remark after the last open problem of \cite{W26col}, including its
+scope.
+
+\begin{theorem}\label{thm:cap}
+Let $\F$ be a field, $\omega = \omega_\F$, $d, k \ge 1$ and $N = \binom{3d}{d}$. Suppose that $P_d^{\otimes k}$
+degenerates (in particular, restricts) to a direct sum of matrix multiplication tensors $\mm{a_i}{b_i}{c_i}$. Then
+\[
+  \sum_i (a_i b_i c_i)^{2/3} \le N^k \qquad\text{and}\qquad \sum_i (a_i b_i c_i)^{\omega/3} \le N^{k\omega/2}.
+\]
+So the asymptotic sum inequality cannot give more than $N^{\omega/2}$ from such a degeneration.
+\end{theorem}
+
+\begin{proof}
+Let $\zeta$ be Strassen's upper support functional with weights $\theta = (1/3, 1/3, 1/3)$ \cite{Str91}: for a nonzero
+tensor $T$, $\zeta(T) = \min_{C} \max_{P} 2^{\frac13(H(P_1) + H(P_2) + H(P_3))}$, the minimum over choices $C$ of
+bases of the three factors, the maximum over distributions $P$ on the support of $T$ in the bases $C$. By
+\cite[Theorem~2.4]{CVZ18}, which credits \cite{Str91}, $\zeta$ is normalised ($\zeta(\langle r \rangle) = r$), additive
+on direct sums, submultiplicative, monotone under restriction, and at most $(\dim U \dim V \dim W)^{1/3}$ on $U \otimes
+V \otimes W$. By \cite[Theorem~2.19]{CVZ18} (Strassen), on oblique tensors, i.e.\ tensors whose support in some bases is
+an antichain, $\zeta$ is multiplicative and equals $2^{\max_P \frac13 \sum_i H(P_i)}$ in such bases. Tight tensors
+are oblique \cite[Remark~4.2]{CVZ18}; $\mm{a}{b}{c}$ is tight, and the oblique tensors are closed under $\oplus$ and
+$\otimes$ \cite[Section~2.4]{CVZ18}.
+
+\emph{Value on $\mm{a}{b}{c}$.} The uniform distribution on its support has uniform marginals on sets of sizes $ab$,
+$bc$, $ca$, and no distribution has larger marginal entropies, so $\zeta(\mm{a}{b}{c}) = ((ab)(bc)(ca))^{1/3} =
+(abc)^{2/3}$.
+
+\emph{Monotonicity under degeneration onto oblique tensors.} Let $S \trianglelefteq T$ with approximation degree $e$,
+$(\alpha(\varepsilon) \otimes \beta(\varepsilon) \otimes \gamma(\varepsilon))T = \varepsilon^e S + O(\varepsilon^{e+1})$.
+Writing $\alpha(\varepsilon) = \sum_i \alpha_i \varepsilon^i$ and so on, the coefficient of $\varepsilon^e$ gives
+$S = \sum_{i + i' + i'' = e} (\alpha_i \otimes \beta_{i'} \otimes \gamma_{i''}) T$, a sum of $q = \binom{e+2}{2}$
+restrictions of $T$. Applying the $q$ triples of maps to the $q$ summands of $\langle q \rangle \otimes T \cong
+T^{\oplus q}$ and adding the results (a linear map on each factor of the direct sum) shows $S \le \langle q \rangle
+\otimes T$. The same holds for powers: $S^{\otimes n} \trianglelefteq T^{\otimes n}$ with degree $ne$, so $S^{\otimes n}
+\le \langle q_n \rangle \otimes T^{\otimes n}$ with $q_n = \binom{ne+2}{2}$. If $S$ is oblique, then $\zeta(S)^n =
+\zeta(S^{\otimes n}) \le q_n\, \zeta(T)^n$, and taking $n$-th roots gives $\zeta(S) \le \zeta(T)$.
+
+\emph{Conclusion.} $S = \bigoplus_i \mm{a_i}{b_i}{c_i}$ is oblique, so $\sum_i (a_i b_i c_i)^{2/3} = \zeta(S) \le
+\zeta(P_d^{\otimes k}) \le (N^k \cdot N^k \cdot N^k)^{1/3} = N^k$. Since $\omega/2 \ge 1$ and $\sum_i y_i^{p} \le
+(\sum_i y_i)^{p}$ for $p \ge 1$ and $y_i \ge 0$, we get $\sum_i (a_i b_i c_i)^{\omega/3} = \sum_i ((a_i b_i
+c_i)^{2/3})^{\omega/2} \le N^{k\omega/2}$.
+\end{proof}
+
+\begin{remark}\label{rem:capBR}
+If $\omega_\F = 9/4$, the cap $N^{\omega/2} = N^{9/8}$ is $3^{9/8} < 3.45$ for $d = 1$, between $21$ and $22$ for
+$d = 2$, and between $146.1$ and $146.2$ for $d = 3$. A lower bound on $\AR(P_d)$ is also one on $\BR(P_d)$, since
+$\AR \le \BR$, but if $\omega_\F = 9/4$ the bounds obtained by this route stay below $22$ and $147$ (and below $26$
+and $150$ whenever $\omega_\F \le 2.26$), so they cannot improve the border-rank lower bounds $\BR(P_2) \ge 26$ and
+$\BR(P_3) \ge 150$ over $\mathbb{C}$ \cite{W26}. That needs a different argument. For large $d$ and $\omega = 9/4$,
+$N^{9/8}$ grows like $(27/4)^{9d/8} \approx 8.57^d$ up to polynomial factors, above Pratt's upper bound
+$\R(P_d) \le 2^{3d-1}$ over fields of characteristic $\ne 2$ (\cite{Pra23}; see \cite{W26} for a corrected map for
+even $d$), so there the cap is not the binding constraint.
+\end{remark}
+
+\section{Computations}\label{sec:comp}
+
+All programs are in the directory \texttt{scripts/} of this package, with their outputs in \texttt{outputs/}; they
+use Python~3 and its standard library only. No floating-point number decides any statement: decisions are made by
+exact integer or rational comparisons (check~B of Theorem~\ref{thm:twolevel} uses 80-digit decimal arithmetic with an
+explicit error margin and is a cross-check only).
+
+\begin{itemize}
+\item \texttt{check\_A\_pair\_blocking.py 4}. Theorem~\ref{thm:laser}, $d \le 4$, every number $m$ of pairs: explicit
+bijections showing that every block subtensor is $\mm{2^r}{2^p}{2^q}$; tight labels; $2\,\mix = n_1(I) + n_1(J) +
+n_1(K)$; marginals $2^{n_1}/N$; $\mathbb{E}_Q[n_1] = \mu_d$; integer brackets of $N 2^{\mu_d/8}$ and $N^{9/8}$.
+\item \texttt{check\_B\_pair\_blocking.py $d$}, $d = 1, \dots, 4$. Independent encoding by colourings: Kronecker/wire
+structure of every block; the exponential-family property by exact Gaussian elimination over $\mathbb{Q}$; equal
+marginal entropies; $V = N \cdot 2^{\mu_d/8}$ as an exact identity of integer powers.
+\item \texttt{check\_A\_twolevel.py}. Theorem~\ref{thm:twolevel}, $d = 2, 3$: block structure from the support of
+$P_d$ (wire bijections, local sizes $1, 3, 6$); equal marginals; certified lower bound via rational enclosures of
+logarithms.
+\item \texttt{check\_B\_twolevel.py}. Independent: block triples generated as local-type sequences, sizes
+cross-checked by a brute-force count of colourings; exponential-family identity; 80-digit decimal logarithms with
+margin $10^{-60}$.
+\item \texttt{check\_C\_twolevel\_integer.py}.\\ Independent: integer bit-by-bit $\log_2$ enclosures with directed
+rounding; certifies $F > \log_2 17.5$, $F > \log_2 106$ and the brackets $(17.55, 17.56)$, $(106.17, 106.18)$.
+\item \texttt{check\_numbers.py}. Every other decimal constant in this paper, as exact comparisons of integer powers
+(e.g.\ $146^8 < 84^9 < 147^8$), the threshold $2.26$ of Remark~\ref{rem:capBR} ($84^{113} < 150^{100}$,
+$15^{113} < 26^{100}$, but $84^{227} > 150^{200}$), and the identity for $\Pr[|A \cap g| = 1]$ for $d \le 300$.
+\end{itemize}
+
+\noindent
+The file \texttt{MANIFEST\_SHA256.txt} gives the SHA-256 hash of every file.
+
+\section{Related work and novelty}\label{sec:novelty}
+
+The methods are standard: the laser method \cite{CW90}, the asymptotic sum inequality \cite{Sch81} and Strassen's
+support functionals \cite{Str91,CVZ18}. We claim no new technique. The closest works we have read in full are Pratt
+\cite{Pra23} (arXiv v1) and Alman and Li \cite{AL26} (arXiv source).
+\begin{itemize}
+\item Pratt proves that the Set Cover Conjecture implies $\AR(P_k) > (8-\varepsilon)^k$ for all large $k$
+  \cite[Corollary~1.11]{Pra23}, hence $\AR(P_k) > N^{1.08}$ for some $k$ \cite[comment~3 after
+  Corollary~1.12]{Pra23}. This is a lower bound under a different hypothesis. He also quotes the $d = 1$ observation
+  of Coppersmith and Winograd.
+\item Alman and Li prove $\AR(P_1) \le 3.930872$ in characteristic $\ne 2$ and quote the same observation.
+\end{itemize}
+Neither work states a lower bound on $\AR(P_d)$ for $d \ge 2$ in terms of $\omega$, the two-level bound, or the cap of
+Theorem~\ref{thm:cap} for $P_d$. We also read the consequences section of \cite{OAI26b}. It derives the failure of
+Strassen's conjecture for tight tensors from the matrix multiplication tensors and does not mention $P_d$. We read the
+parts of \cite{CVZ18} on support functionals that we cite. We have not read the rest of \cite{OAI26b}, nor
+\cite{BK24} or \cite{BKKN26}, in full for this question. Theorems~\ref{thm:laser} and~\ref{thm:cap} also appear, in the
+same wording, in an open-problems column by the author that was submitted in November 2026 \cite{W26col} and is not
+yet published.
+
+\section{Status and AI disclosure}\label{sec:status}
+
+This work is directed by Benjamin Weisz, who sets its goals, decides on publication and is responsible for its content.
+Nearly all of the proofs, code, computations and text were produced by an AI system (Claude, by Anthropic) working under
+that direction. The result does not rest on trusting the AI: every numerical constant is checked by exact programs
+that are included, the two-level bound by three independently written programs, and the proofs are written out in
+full. Theorems~\ref{thm:laser} and~\ref{thm:cap}, in the wording of \cite{W26col}, were checked on 28 November 2026 by
+separate AI agents with programs of their own. Lemmas~\ref{lem:laser} and~\ref{lem:gibbs}, Theorem~\ref{thm:twolevel}
+and the proof of Theorem~\ref{thm:cap} given here were checked on 29 November 2026 by a further independent AI
+referee agent. That agent re-ran all programs and evaluated Theorem~\ref{thm:twolevel} with an exact program of its
+own.
+
+\paragraph{Review status.} This work has not been peer reviewed. Its proofs have been checked only by the verification
+scripts and by AI agents; no human has reviewed them, and the author does not count himself as a reviewer. The
+numerical values at $\omega = 9/4$ are conditional on the claim of \cite{OAI26b}, which has not been peer reviewed
+either; Theorems~\ref{thm:laser}--\ref{thm:cap} themselves are unconditional. Expert checking is welcome.
+
+\paragraph{Licence.} Text: CC BY 4.0. Code: Apache-2.0.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{OAI26b}
+
+\bibitem[AL26]{AL26}
+J.~Alman and B.~Li.
+\newblock Asymptotic rank speedup theorems, revisited.
+\newblock arXiv:2605.21738, 2026.
+
+\bibitem[BCS97]{BCS97}
+P.~B\"urgisser, M.~Clausen, and M.~A. Shokrollahi.
+\newblock \emph{Algebraic Complexity Theory}.
+\newblock Grundlehren der mathematischen Wissenschaften~315, Springer, 1997.
+
+\bibitem[Beh46]{Beh46}
+F.~A. Behrend.
+\newblock On sets of integers which contain no three terms in arithmetical progression.
+\newblock \emph{Proceedings of the National Academy of Sciences of the USA}, 32(12):331--332, 1946.
+
+\bibitem[BK24]{BK24}
+A.~Bj\"orklund and P.~Kaski.
+\newblock The asymptotic rank conjecture and the set cover conjecture are not both true.
+\newblock In \emph{Proceedings of the 56th Annual ACM Symposium on Theory of Computing (STOC 2024)}, pages 859--870,
+  2024.
+\newblock doi:10.1145/3618260.3649656; arXiv:2310.11926.
+
+\bibitem[BKKN26]{BKKN26}
+A.~Bj\"orklund, P.~Kaski, T.~Koana, and J.~Nederlof.
+\newblock Kronecker scaling of tensors with applications to arithmetic circuits and algorithms.
+\newblock In \emph{53rd International Colloquium on Automata, Languages, and Programming (ICALP 2026)}, LIPIcs 374,
+  2026, 36:1--36:24.
+\newblock doi:10.4230/LIPIcs.ICALP.2026.36; arXiv:2504.05772.
+
+\bibitem[CT06]{CT06}
+T.~M. Cover and J.~A. Thomas.
+\newblock \emph{Elements of Information Theory}, 2nd edition.
+\newblock Wiley, 2006.
+
+\bibitem[CVZ18]{CVZ18}
+M.~Christandl, P.~Vrana, and J.~Zuiddam.
+\newblock Universal points in the asymptotic spectrum of tensors.
+\newblock arXiv:1709.07851v3, 2018; \emph{Journal of the American Mathematical Society} 36(1):31--79, 2023 (we cite
+  theorem numbers of arXiv v3).
+
+\bibitem[CW90]{CW90}
+D.~Coppersmith and S.~Winograd.
+\newblock Matrix multiplication via arithmetic progressions.
+\newblock \emph{Journal of Symbolic Computation}, 9(3):251--280, 1990.
+\newblock doi:10.1016/S0747-7171(08)80013-2.
+
+\bibitem[OAI26b]{OAI26b}
+OpenAI.
+\newblock The matrix multiplication exponent is nine fourths.
+\newblock OpenAI Math Release preprint, November 24, 2026.
+\newblock \url{https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026}.
+
+\bibitem[Pra23]{Pra23}
+K.~Pratt.
+\newblock A stronger connection between the asymptotic rank conjecture and the set cover conjecture.
+\newblock arXiv:2311.02774v1, 2023.
+
+\bibitem[Pra24]{Pra24}
+K.~Pratt.
+\newblock A stronger connection between the asymptotic rank conjecture and the set cover conjecture.
+\newblock In \emph{Proceedings of the 56th Annual ACM Symposium on Theory of Computing (STOC 2024)}, pages 871--874,
+  2024.
+\newblock doi:10.1145/3618260.3649620.
+
+\bibitem[Sch81]{Sch81}
+A.~Sch\"onhage.
+\newblock Partial and total matrix multiplication.
+\newblock \emph{SIAM Journal on Computing}, 10(3):434--455, 1981.
+\newblock doi:10.1137/0210032.
+
+\bibitem[Str91]{Str91}
+V.~Strassen.
+\newblock Degeneration and complexity of bilinear maps: some asymptotic spectra.
+\newblock \emph{Journal f\"ur die reine und angewandte Mathematik}, 413:127--180, 1991.
+
+\bibitem[Str94]{Str94}
+V.~Strassen.
+\newblock Algebra and complexity.
+\newblock In \emph{First European Congress of Mathematics (Paris, 1992), Vol.~II}, Progress in Mathematics~120,
+  pages 429--446. Birkh\"auser, 1994.
+
+\bibitem[W26]{W26}
+B.~Weisz.
+\newblock Complexity Pairs Dataset: verified pairs of algorithms with different asymptotic cost, version 0.5.0, 2026.
+\newblock doi:10.5281/zenodo.23330577; \url{https://github.com/wbeni95/complexity-pairs-dataset}.
+\newblock Theorem notes \texttt{tripartition-tensor-p2-border-rank-at-least-26} and
+  \texttt{tripartition-tensor-p3-border-rank-at-least-150}.
+
+\bibitem[W26col]{W26col}
+B.~Weisz.
+\newblock The rank of the balanced tripartitioning tensor $P_3$.
+\newblock Open-problems column, submitted November 2026; not yet published.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}
