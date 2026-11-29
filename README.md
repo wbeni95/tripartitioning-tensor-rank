@@ -2,6 +2,10 @@
 
 Version 1.0.1 (2026-11-29). Author: Benjamin Weisz.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24647527.svg)](https://doi.org/10.5281/zenodo.24647527)
+
+**Cite as:** Benjamin Weisz, *Lower bounds on the asymptotic rank of the tripartitioning tensors P_d*, Zenodo, 2026. doi:[10.5281/zenodo.24647527](https://doi.org/10.5281/zenodo.24647527) (all versions); version 1.0.1: doi:[10.5281/zenodo.24647528](https://doi.org/10.5281/zenodo.24647528).
+
 **Paper:** `paper/Pd_rank_lower_bounds.pdf` (LaTeX source `paper/Pd_rank_lower_bounds.tex`).
 
 ## Statements
