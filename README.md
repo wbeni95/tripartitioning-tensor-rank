@@ -1,6 +1,6 @@
 # Lower bounds on the asymptotic rank of the tripartitioning tensors P_d
 
-Version 1.0.0 (prepared 2026-11-29). Author: Benjamin Weisz.
+Version 1.0.1 (2026-11-29). Author: Benjamin Weisz.
 
 **Paper:** `paper/Pd_rank_lower_bounds.pdf` (LaTeX source `paper/Pd_rank_lower_bounds.tex`).
 

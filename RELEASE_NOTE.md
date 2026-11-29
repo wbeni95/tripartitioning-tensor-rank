@@ -1,6 +1,7 @@
-# Release note: P_d asymptotic rank lower bounds, version 1.0.0
+# Release note: P_d asymptotic rank lower bounds, version 1.0.1
 
-Release date: 2026-11-30.
+Release date: 2026-11-29.
+Changes in 1.0.1 (2026-11-29): release date corrected to 2026-11-29 (the actual publication date); Zenodo metadata file `.zenodo.json` added. No change to any statement, proof, script or output.
 
 ## What is released
 

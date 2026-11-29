@@ -1,0 +1,86 @@
+{
+  "title": "Lower bounds on the asymptotic rank of the tripartitioning tensors P_d",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.1",
+  "publication_date": "2026-11-29",
+  "description": "<p>The balanced tripartitioning tensor P_d is the C(3d,d) &times; C(3d,d) &times; C(3d,d) tensor whose entry at a triple of d-subsets of [3d] is 1 if the three sets partition [3d]. Its asymptotic rank is tied to Strassen's asymptotic rank conjecture and to the Set Cover Conjecture. We prove, over every field F, with &omega;<sub>F</sub> the exponent of matrix multiplication: (1) AR(P_d) &ge; C(3d,d)&middot;2<sup>(&omega;<sub>F</sub>/2&minus;1)&mu;<sub>d</sub></sup>, &mu;<sub>d</sub> = &lfloor;3d/2&rfloor;&middot;4d/(3(3d&minus;1)); in particular &omega;<sub>F</sub> &gt; 2 implies AR(P_d) &gt; C(3d,d) for every d &ge; 1; (2) a two-level laser-method bound which, if &omega;<sub>F</sub> &ge; 9/4, gives AR(P_2) &gt; 17.5 and AR(P_3) &gt; 106; (3) every lower bound obtained by degenerating powers of P_d into direct sums of matrix multiplication tensors and applying the asymptotic sum inequality is at most C(3d,d)<sup>&omega;/2</sup> (below 147 for P_3 at &omega; = 9/4). Values at &omega; = 9/4 are stated as implications: the claim &omega; = 9/4 is from an OpenAI preprint (24 November 2026) that has not been peer reviewed.</p> <p>The package contains the paper (LaTeX and PDF) with complete proofs, and six Python programs (standard library only) that check every numerical constant by exact integer or rational arithmetic, with recorded outputs and SHA-256 hashes.</p> <p>Nearly all of the proofs, code, computations and text were produced by an AI system (Claude, by Anthropic) under the direction of Benjamin Weisz, who is responsible for the content. The work has not been peer reviewed and no human has checked the proofs. The paper is licensed CC BY 4.0; code is licensed Apache-2.0.</p>",
+  "creators": [
+    {
+      "name": "Weisz, Benjamin"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "tensor rank",
+    "asymptotic rank",
+    "laser method",
+    "matrix multiplication exponent",
+    "asymptotic rank conjecture",
+    "set cover conjecture",
+    "support functionals",
+    "algebraic complexity theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2311.02774",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1145/3618260.3649620",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2605.21738",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1709.07851",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/S0747-7171(08)80013-2",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1137/0210032",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.23330577",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1145/3618260.3649656",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4230/LIPIcs.ICALP.2026.36",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1073/pnas.32.12.331",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1515/crll.1991.413.127",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}
